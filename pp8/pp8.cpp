@@ -2,19 +2,52 @@
 //
 
 #include <iostream>
-
+using namespace std;
+struct prostokat {
+	int a = 0;
+	int b = 0;
+};
+struct trojkat {
+	int a = 0;
+	int b = 0;
+	int c = 0;
+};
+int obwod(prostokat j);
+void tr(trojkat troj1, trojkat* troj2);
 int main()
 {
-    std::cout << "Hello World!\n";
+	/*zadanie1
+	struct punkt {
+		int x=0;
+		int y=0;
+	};
+	punkt jeden;
+	jeden.x = 2;
+	jeden.y = 7;
+	cout<< "pierwsza wspolrzedna: "<<jeden.x<<" druga wspolrzedna: "<<jeden.y<<endl;
+	*/
+	
+	
+	/*zadanie2mialo byc pole ale jest obwod
+	prostokat p;
+	p.a = 4;
+	p.b = 7;
+	cout << obwod(p);
+	*/
+	/*zadanie3*/
+	trojkat t;
+	t = { 3,4,6 };
+	trojkat t2 = { 4,3,5 };
+	tr(t2, &t);
+
 }
-
-// Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
-// Debugowanie programu: F5 lub menu Debugowanie > Rozpocznij debugowanie
-
-// Porady dotyczące rozpoczynania pracy:
-//   1. Użyj okna Eksploratora rozwiązań, aby dodać pliki i zarządzać nimi
-//   2. Użyj okna programu Team Explorer, aby nawiązać połączenie z kontrolą źródła
-//   3. Użyj okna Dane wyjściowe, aby sprawdzić dane wyjściowe kompilacji i inne komunikaty
-//   4. Użyj okna Lista błędów, aby zobaczyć błędy
-//   5. Wybierz pozycję Projekt > Dodaj nowy element, aby utworzyć nowe pliki kodu, lub wybierz pozycję Projekt > Dodaj istniejący element, aby dodać istniejące pliku kodu do projektu
-//   6. Aby w przyszłości ponownie otworzyć ten projekt, przejdź do pozycji Plik > Otwórz > Projekt i wybierz plik sln
+int obwod(prostokat j) {
+	int ob = j.a * 2 + j.b * 2;
+	return ob;
+}
+void tr(trojkat troj1, trojkat* troj2) {
+	troj1.a = (*troj2).a;
+	troj1.b = (*troj2).b;
+	troj1.c = (*troj2).c;
+	cout << troj1.a << " " << troj1.b << " " << troj1.c << endl;
+}
