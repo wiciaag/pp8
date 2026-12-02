@@ -30,6 +30,22 @@ struct student {
 };
 int obwod(prostokat j);
 void tr(trojkat troj1, trojkat* troj2);
+struct DataUrodzenia {
+	string dzien;
+	string miesiac;
+	string rok;
+};
+struct Osoba {
+	DataUrodzenia data;
+	string imie;
+	string nazwisko;
+};
+struct punkt {
+	int x;
+	int y;
+};
+punkt utworzpunkt(int x, int y);
+void zadanie8();
 int main()
 {
 	/*zadanie1
@@ -76,12 +92,11 @@ int main()
 	}
 	cout << "laczna wartosc produktow na magazynie to: " << suma << endl;
 	*/
-	/*zadanie6*/
+	/*zadanie6
 	student q, w, e, r, t;
-	student tab[5] = { q,w,e,r,t };
 	q.imie = "witold";
 	q.nazwisko = "gar";
-	q.ocena = 5;
+	q.ocena = 4;
 	w.imie = "ala";
 	w.nazwisko = "jakies";
 	w.ocena = 4.5;
@@ -94,8 +109,9 @@ int main()
 	t.imie = "julia";
 	t.nazwisko = "kot";
 	t.ocena = 2.5;
-	int srednia = 0;
-	int max = q.ocena;
+	student tab[5] = { q,w,e,r,t };
+	double srednia = 0;
+	double max = q.ocena;
 	string najstudent = q.imie +" "+ q.nazwisko;
 	for (int i = 0;i < 5;i++) {
 		srednia = srednia + tab[i].ocena;
@@ -113,8 +129,20 @@ int main()
 			cout << tab[i].imie << " " << tab[i].nazwisko <<"\n";
 		}
 	}
-
-	}
+	*/
+	/*zadanie7
+	Osoba darek;
+	darek.imie = "Dariusz";
+	darek.nazwisko = "Marek";
+	darek.data.dzien = "27";
+	darek.data.miesiac = "11";
+	darek.data.rok = "2003";
+	cout << "Dane osobowe: " << endl;
+	cout << darek.imie << " " << darek.nazwisko << " \n" << darek.data.dzien << "." << darek.data.miesiac << "." << darek.data.rok << endl;
+	*/
+	/*zadanie8*/
+	zadanie8();
+}
 int obwod(prostokat j) {
 	int ob = j.a * 2 + j.b * 2;
 	return ob;
@@ -124,4 +152,16 @@ void tr(trojkat troj1, trojkat* troj2) {
 	troj1.b = (*troj2).b;
 	troj1.c = (*troj2).c;
 	cout << troj1.a << " " << troj1.b << " " << troj1.c;
+}
+punkt utworzpunkt(int x, int y) {
+	punkt p;
+	p.x = x;
+	p.y = y;
+	return p;
+}
+void zadanie8() {
+	int a, b;
+	cout << "podak pierwsza wspolrzedna punktu: ", cin >> a;
+	cout << "podaj druga wspolrzedna punktu: ", cin >> b;
+	cout << "(" << utworzpunkt(a, b).x << "," << utworzpunkt(a, b).y << ")" << endl;
 }
