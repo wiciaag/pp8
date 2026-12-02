@@ -40,11 +40,29 @@ struct Osoba {
 	string imie;
 	string nazwisko;
 };
+struct czlowiek {
+	string imie;
+	int rodzenstwo;
+	int potomstwo;
+};
 struct punkt {
 	int x;
 	int y;
 };
+struct pracownik {
+	string imie;
+	string nazwisko;
+	double pensja;
+};
+struct samochod {
+	string marka;
+	string model;
+	int rok;
+	double przebieg;
+};
+void podwyzka(pracownik* osoba, double procent);
 punkt utworzpunkt(int x, int y);
+produkt* znajdzprodukt(produkt* tab, int n, string nazwa);
 void zadanie8();
 int main()
 {
@@ -140,8 +158,100 @@ int main()
 	cout << "Dane osobowe: " << endl;
 	cout << darek.imie << " " << darek.nazwisko << " \n" << darek.data.dzien << "." << darek.data.miesiac << "." << darek.data.rok << endl;
 	*/
-	/*zadanie8*/
-	zadanie8();
+	/*zadanie8
+	zadanie8();*/
+	/*zadanie9
+	pracownik jarek;
+	jarek.imie = "jarek";
+	jarek.nazwisko = "kowalski";
+	jarek.pensja = 10.0;
+	double procent;
+	cout << "ile procent podwyzki dostanie jarek? ", cin >> procent;
+	cout << "pensja jarka przed podwyzka: " << jarek.pensja << endl;
+	podwyzka(&jarek, procent);
+	cout << "pensja jarka po podwyzce: " << jarek.pensja << endl;*/
+	/*zadanie10
+samochod* car = new samochod;
+cout << "jakiej marki jest twoje auto? ", cin>>car->marka;
+car->model = "mondeo";
+car->rok = 2010;
+car->przebieg=3.500;
+cout << "marka samochodu: " << car->marka << "\nmodel: " << car->model << "\nrok produkcji: " << car->rok << "\nprzebieg: " << car->przebieg << endl;
+delete car;*/
+/*zadanie11 //wykorzystam juz gotowa strukture z innego zadania
+int liczba;
+cout << "ile jest pracownikow w twojej firmie? ", cin >> liczba;
+pracownik* tab = new pracownik[liczba];
+int wynagrodzeniesr = 0;
+for (int i = 0;i < liczba;i++) {
+	cout << "podaj imie: ", cin >> tab[i].imie;
+	cout << "podaj nazwisko: ", cin >> tab[i].nazwisko;
+	cout << "podaj pensje: ", cin >> tab[i].pensja;
+	wynagrodzeniesr = wynagrodzeniesr + tab[i].pensja;
+}
+wynagrodzeniesr = wynagrodzeniesr / liczba;
+for (int i = 0;i < liczba;i++) {
+	cout << tab[i].imie << " " << tab[i].nazwisko << " " << tab[i].pensja << endl;
+}
+cout << "srednie wynagrodzenie w tej firmie wynosi: " << wynagrodzeniesr;*/
+/*zadanie12
+int licz;
+cout << "ile produktow chcesz wpisac na liste? ", cin >> licz;
+produkt* tab = new produkt[licz];
+for (int i = 0;i < licz;i++) {
+	cout << "podaj nazwe " << i + 1 << " produktu: ", cin >> tab[i].nazwa;
+	cout << "podaj cene " << i + 1 << " produktu: ", cin >> tab[i].cena;
+	cout << "podaj liczbe sztuk w magazynie " << i + 1 << " produktu: ", cin >> tab[i].magazyn;
+}
+string szukam;
+cout << "podaj poszukiwany produkt: ", cin >> szukam;
+if (znajdzprodukt(tab, licz, szukam) == nullptr) {
+	cout << "nie znaleziono produktu";
+}
+else {
+	cout << "znaleziono produkt: " << znajdzprodukt(tab, licz, szukam)->nazwa << "\ncena: " << znajdzprodukt(tab, licz, szukam)->cena << "\nilosc w magazynie: " << znajdzprodukt(tab, licz, szukam)->magazyn << endl;
+
+}
+
+delete[]tab;*/
+/*zadanie13
+student a, b, c, d;
+a.imie = "albert";
+a.nazwisko = "as";
+a.ocena = 4.55;
+b.imie = "bartosz";
+b.nazwisko = "bananowski";
+b.ocena = 3.89;
+c.imie = "czarek";
+c.nazwisko = "cezarski";
+c.ocena = 1.45;
+d.imie = "dorota";
+d.nazwisko = "drozdaski";
+d.ocena = 4.90;
+student tab[4] = { a,b,c,d };
+student tmp = { "0","0",0 };
+for (int j = 0;j < 3;j++) {
+	for (int i = 0;i < 3;i++) {
+		if (tab[i].ocena > tab[i + 1].ocena) {
+			tmp = tab[i];
+			tab[i] = tab[i + 1];
+			tab[i + 1] = tmp;
+		}
+	}
+}
+for (int i = 0;i < 4;i++) {
+	cout << tab[i].imie << " ";
+}*/
+/*zadanie14*/
+czlowiek tab[4];
+for (int i = 0;i < 4;i++) {
+	cout << "podaj imie " << i + 1 << " osoby: ", cin >> tab[i].imie;
+	cout << "podaj liczbe rodzenstwa tej osoby: ", cin >> tab[i].rodzenstwo;
+	cout << "podaj ile dzieci ma ta osoba: ", cin >> tab[i].potomstwo;
+	if (tab[i].rodzenstwo + 1 == tab[i].potomstwo) {
+		cout << tab[i].imie << " ma tyle samo potomstwa co rodzenstwa: "<<tab[i].potomstwo<<endl;
+	}
+}
 }
 int obwod(prostokat j) {
 	int ob = j.a * 2 + j.b * 2;
@@ -164,4 +274,16 @@ void zadanie8() {
 	cout << "podak pierwsza wspolrzedna punktu: ", cin >> a;
 	cout << "podaj druga wspolrzedna punktu: ", cin >> b;
 	cout << "(" << utworzpunkt(a, b).x << "," << utworzpunkt(a, b).y << ")" << endl;
+}
+void podwyzka(pracownik* osoba, double procent) {
+	osoba->pensja = osoba->pensja *(1 + (0.01 * procent));
+}
+produkt* znajdzprodukt(produkt* tab, int n, string nazwa) {
+	produkt* wsk=nullptr;
+	for (int i = 0;i < n;i++) {
+		if (tab[i].nazwa == nazwa) {
+			wsk = &tab[i];
+		}
+	}
+	return wsk;
 }
