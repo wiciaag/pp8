@@ -94,6 +94,25 @@ int main()
 	t.imie = "julia";
 	t.nazwisko = "kot";
 	t.ocena = 2.5;
+	int srednia = 0;
+	int max = q.ocena;
+	string najstudent = q.imie +" "+ q.nazwisko;
+	for (int i = 0;i < 5;i++) {
+		srednia = srednia + tab[i].ocena;
+		if (tab[i].ocena > max) {
+			max = tab[i].ocena;
+			najstudent = tab[i].imie + " " + tab[i].nazwisko;
+		}
+	}
+	srednia = srednia / 5;
+	cout << "srednia ocen studentow: " << srednia << endl;
+	cout << "uczen z najwyzsza ocena: " << najstudent << endl;
+	cout << "uczniowie z srednia wyzsza od sredniej: " << endl;
+	for (int i = 0;i < 5;i++) {
+		if (tab[i].ocena > srednia) {
+			cout << tab[i].imie << " " << tab[i].nazwisko <<"\n";
+		}
+	}
 
 	}
 int obwod(prostokat j) {
